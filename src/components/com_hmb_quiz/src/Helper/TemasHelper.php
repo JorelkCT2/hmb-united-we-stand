@@ -15,8 +15,8 @@ class TemasHelper
 		return [
 			'test-de-metal-para-expertos' => [
 				'nombre' => 'Test de metal para expertos',
-				'title'  => 'Test de metal para expertos: ¿cuánto sabes de verdad?',
-				'desc'   => 'Test de metal para expertos: preguntas difíciles sobre bandas, discos, formaciones y años del heavy metal. Juega gratis y comprueba si eres un metalhead de verdad.',
+				'title'  => 'Test de metal para expertos: ¿cuánto sabes?',
+				'desc'   => 'Test de metal para expertos: preguntas difíciles sobre bandas, discos, formaciones y años del heavy metal. Juega gratis y mide lo que sabes.',
 				'h1'     => 'Test de metal para expertos',
 				'intro'  => [
 					'¿Te sabes de memoria los discos de Judas Priest, quién tocaba el bajo en la primera formación de Metallica o en qué ciudad nació cada banda de la NWOBHM? Este test de metal está pensado para quienes ya han superado el nivel básico y quieren una prueba a la altura.',
@@ -32,8 +32,8 @@ class TemasHelper
 			],
 			'quiz-iron-maiden' => [
 				'nombre' => 'Quiz de Iron Maiden',
-				'title'  => 'Quiz de Iron Maiden: preguntas sobre la Doncella de Hierro',
-				'desc'   => 'Quiz de Iron Maiden online: preguntas sobre Eddie, los discos, los cantantes y la historia de la banda de Steve Harris. ¿Eres un verdadero Maiden fan? Juega gratis.',
+				'title'  => 'Quiz de Iron Maiden: ¿cuánto sabes?',
+				'desc'   => 'Quiz de Iron Maiden online: preguntas sobre Eddie, los discos, los cantantes y la historia de la banda de Steve Harris. Juega gratis.',
 				'h1'     => 'Quiz de Iron Maiden',
 				'intro'  => [
 					'Eddie, el bajo de Steve Harris, los galopes de guitarra, el «Scream for me»… Iron Maiden es una de las bandas que más fans de por vida ha generado en el heavy metal. Este quiz de Iron Maiden pone a prueba cuánto conoces de verdad a la Doncella de Hierro: discos, cantantes, canciones y años clave.',
@@ -49,7 +49,7 @@ class TemasHelper
 			],
 			'metal-trivia' => [
 				'nombre' => 'Metal trivia',
-				'title'  => 'Metal trivia: preguntas y respuestas de heavy metal',
+				'title'  => 'Metal trivia: preguntas de heavy metal',
 				'desc'   => 'Metal trivia en español: preguntas y respuestas sobre bandas, discos, músicos y curiosidades del heavy metal. Juega al quiz gratis y compite en el ranking.',
 				'h1'     => 'Metal trivia: preguntas de heavy metal',
 				'intro'  => [
@@ -66,8 +66,8 @@ class TemasHelper
 			],
 			'quiz-heavy-metal-clasico' => [
 				'nombre' => 'Quiz de heavy metal clásico',
-				'title'  => 'Quiz de heavy metal clásico: los 70 y los 80',
-				'desc'   => 'Quiz de heavy metal clásico: Black Sabbath, Deep Purple, Judas Priest, Motörhead, Dio y la NWOBHM. Preguntas sobre discos y bandas de los 70 y 80. Juega gratis.',
+				'title'  => 'Quiz de heavy metal clásico',
+				'desc'   => 'Quiz de heavy metal clásico: Black Sabbath, Deep Purple, Judas Priest, Motörhead y Dio. Preguntas sobre discos y bandas de los 70 y 80. Juega gratis.',
 				'h1'     => 'Quiz de heavy metal clásico',
 				'intro'  => [
 					'Del primer disco de Black Sabbath en 1970 a la explosión de la NWOBHM y el metal de los ochenta: el heavy metal clásico es la base de todo lo que vino después. Este quiz de heavy metal clásico repasa las bandas, los discos y los himnos que definieron el sonido.',
@@ -83,8 +83,8 @@ class TemasHelper
 			],
 			'quiz-thrash-metal' => [
 				'nombre' => 'Quiz de thrash metal',
-				'title'  => 'Quiz de thrash metal: Metallica, Slayer, Megadeth y más',
-				'desc'   => 'Quiz de thrash metal: preguntas sobre Metallica, Slayer, Megadeth, Anthrax, Kreator o Sepultura. Mide cuánto sabes del género más rápido del metal. Juega gratis.',
+				'title'  => 'Quiz de thrash metal: Metallica y más',
+				'desc'   => 'Quiz de thrash metal: preguntas sobre Metallica, Slayer, Megadeth, Anthrax, Kreator o Sepultura. Mide cuánto sabes del thrash. Juega gratis.',
 				'h1'     => 'Quiz de thrash metal',
 				'intro'  => [
 					'Velocidad, riffs cortantes y letras sin concesiones: el thrash metal nació en los años ochenta y dejó nombres imprescindibles. Este quiz de thrash metal te pregunta por los «Cuatro Grandes» (Metallica, Megadeth, Slayer y Anthrax), por la escena alemana de Kreator o Sodom y por el thrash brasileño de Sepultura.',

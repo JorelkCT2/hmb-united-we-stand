@@ -124,3 +124,11 @@ Las noticias usaban 76 imágenes alojadas en otras webs (gstatic, Amazon, Facebo
 - «Duplicada sin canónica» (191): rastreos de octubre, antes de la canónica única. Nuevo: las categorías con `?layout=blog` apuntan a la ruta limpia.
 - 5xx (3): `/promo/musicos-buscando-banda` responde 200 ahora.
 - Categoría 19: 22 artículos publicados que daban 404 despublicados (copia `cat19-state-20261123-211050.json`).
+
+## Repaso de Search Console (1-dic-2026)
+- Rendimiento 28 días: 1,01 mil clics, 155 mil impresiones, CTR 0,7 %, posición media 8,9.
+- Las fichas de músicos acaparan las impresiones (Izzy Stradlin 4.920, Tony Richards 3.210, Angus Young 2.589...) en posición 9-12 con CTR ~0 %: estamos al final de la primera página, detrás de Wikipedia y medios grandes. Subir de ahí es contenido (bio más completa que la competencia, enlaces internos desde noticias), no etiquetas.
+- Cambio: el sufijo « | Heavy Metal Brothers» solo se añade si el título completo cabe en 65 caracteres (Google ya muestra el nombre del sitio y cortaba los títulos de las fichas).
+- Indexadas 1.470 (eran 1.254 el 23-nov). Sitemap correcto: 2.432 URLs descubiertas.
+- «Indexada aunque bloqueada por robots.txt» (36): son los `.ics` de la agenda (`task=display.ics`) y descargas de tarjetas; cosmético, se deja el Disallow para no gastar rastreo.
+- Sin acciones manuales ni problemas de seguridad. Mejoras sin errores: rutas 525, eventos 102, vídeos 24. Core Web Vitals sin datos (poco tráfico de Chrome).

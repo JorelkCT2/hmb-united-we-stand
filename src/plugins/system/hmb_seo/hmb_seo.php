@@ -245,7 +245,12 @@ class PlgSystemHmb_seo extends CMSPlugin
 
             $currentTitle = trim(preg_replace('/\s+/u', ' ', (string) $document->getTitle()));
             $currentTitle = preg_replace('/\s+\|/u', ' |', $currentTitle);
-            if ($currentTitle && strpos($currentTitle, $siteName) === false) {
+            // Google ya muestra el nombre del sitio encima del resultado y corta hacia los 60 caracteres:
+            // el sufijo solo se añade si el título completo cabe sin truncarse.
+            if ($currentTitle && strpos($currentTitle, $siteName) === false
+                && mb_strlen($currentTitle . $separator . $siteName) > 65) {
+                $document->setTitle($currentTitle);
+            } elseif ($currentTitle && strpos($currentTitle, $siteName) === false) {
                 $document->setTitle($currentTitle . $separator . $siteName);
             } elseif ($currentTitle) {
                 $document->setTitle($currentTitle);

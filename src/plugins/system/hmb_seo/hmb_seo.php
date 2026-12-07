@@ -408,6 +408,12 @@ class PlgSystemHmb_seo extends CMSPlugin
         }, $body);
 
         try {
+            $body = $this->quizEnlaces($app, $body);
+        } catch (\Throwable $e) {
+            // el bloque de enlaces nunca debe romper la página
+        }
+
+        try {
             $body = $this->jsonLd($app, $body);
         } catch (\Throwable $e) {
             // el JSON-LD nunca debe romper la página
@@ -432,6 +438,38 @@ class PlgSystemHmb_seo extends CMSPlugin
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /**
+     * Portada del Metal Quiz (JavaScript, casi sin texto rastreable): texto introductorio y enlaces a las
+     * páginas de entrada por tema, para que Google las descubra y la portada tenga contenido propio.
+     */
+    private function quizEnlaces($app, string $body): string
+    {
+        $in = $app->getInput();
+
+        if ($in->get('option') !== 'com_hmb_quiz' || $in->get('view') !== 'play' || $in->getInt('classic', 0) || !$this->quizTemas()) {
+            return $body;
+        }
+
+        $base = rtrim(self::SITE . '/' . trim((string) ($app->getMenu()->getActive()->route ?? 'metal-quiz'), '/'), '/');
+        $li   = '';
+
+        foreach (\Hmb\Component\Quiz\Site\Helper\TemasHelper::all() as $slug => $t) {
+            $li .= '<li><a href="' . $base . '/' . $slug . '">' . htmlspecialchars($t['nombre'], ENT_QUOTES, 'UTF-8') . '</a></li>';
+        }
+
+        $html = '<section class="mq-temas-seo" style="max-width:820px;margin:24px auto;padding:0 16px;line-height:1.6">'
+            . '<h2>Test de metal online: elige tu tema</h2>'
+            . '<p>El Metal Quiz de Heavy Metal Brothers es un test de heavy metal gratuito con preguntas sobre bandas, discos, años, miembros y efemérides. '
+            . 'Si quieres afinar, empieza por un tema:</p><ul>' . $li . '</ul></section>';
+
+        $n = 0;
+        $out = preg_replace_callback('#<p class="mq-foot">.*?</p>#s', static function ($m) use ($html) {
+            return $m[0] . $html;
+        }, $body, 1, $n);
+
+        return $n ? $out : $body;
+    }
 
     private function abs(string $u): string
     {

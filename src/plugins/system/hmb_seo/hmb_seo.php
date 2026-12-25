@@ -507,7 +507,13 @@ class PlgSystemHmb_seo extends CMSPlugin
             }
 
             $lugar  = implode(', ', array_filter([trim((string) $c->venue), trim((string) $c->city), $c->country_code !== 'ES' ? trim((string) $c->country_name) : '']));
-            $cartel = array_values(array_filter(array_map('trim', preg_split('#[,;|\r\n]+#', strip_tags((string) ($c->headliners ?: $c->lineup))))));
+            // El cartel puede venir como texto separado por comas o como lista JSON
+            $bruto  = trim((string) ($c->headliners ?: $c->lineup));
+            $json   = json_decode($bruto, true);
+            $partes = is_array($json) ? array_map(static function ($x) {
+                return is_array($x) ? (string) ($x['name'] ?? $x['nombre'] ?? $x['band'] ?? '') : (string) $x;
+            }, $json) : preg_split('#[,;|\r\n]+#', strip_tags($bruto));
+            $cartel = array_values(array_filter(array_map('trim', $partes)));
             $html   = '<li style="margin:0 0 18px"><h3 style="margin:0 0 4px"><a href="' . $e($url) . '">' . $e($c->title) . '</a></h3>'
                 . '<div><strong>' . $e($fechas) . '</strong> · ' . $e($lugar) . '</div>';
 

@@ -307,6 +307,12 @@ class PlgSystemHmb_seo extends CMSPlugin
             $query = ['view' => 'concerts'];
         }
 
+        // Ficha de concierto colgando de /agenda: la canónica es la del sitemap
+        if (rtrim($uri->getPath(), '/') === '/agenda' && $in0->get('option') === 'com_concerts' && $in0->get('view') === 'concert' && $in0->getInt('id', 0)) {
+            $url   = self::SITE . '/agenda/agenda-de-conciertos';
+            $query = ['view' => 'concert', 'id' => $in0->getInt('id', 0)];
+        }
+
         // Fichas de banda/músico: una sola URL canónica (la del archivo), aunque cuelguen de otras rutas de menú
 
         if ($in0->get('option') === 'com_efemerides' && in_array($in0->get('view'), ['banda', 'musico'], true) && $in0->getInt('id', 0)) {
@@ -392,6 +398,22 @@ class PlgSystemHmb_seo extends CMSPlugin
                 return $m[0] . $h1;
             }, $body, 1);
         }
+
+        // Enlaces que generan miles de URLs sin valor (entrar con Google, .ics, tarjetas, filtros de vídeos):
+        // nofollow para que Google no gaste el rastreo en ellos.
+        $body = preg_replace_callback('#<a\s[^>]*\bhref="([^"]*)"[^>]*>#i', static function ($m) {
+            $trampa = preg_match('#plugin=hmbgoogle|task=(display\.ics|tarjeta)|nuestros-videos\?[^"]*\b(tag|orden|anio|mes|tipo)=#i', $m[1]);
+
+            if (!$trampa || preg_match('#\brel="[^"]*nofollow#i', $m[0])) {
+                return $m[0];
+            }
+
+            if (preg_match('#\brel="#i', $m[0])) {
+                return preg_replace('#\brel="#i', 'rel="nofollow ', $m[0], 1);
+            }
+
+            return '<a rel="nofollow"' . substr($m[0], 2);
+        }, $body);
 
         // <img> sin alt: se deduce del nombre del fichero ("DIMMU BORGIR - 5.jpg" -> "DIMMU BORGIR");
         // las que no tienen src (marcadores de la lightbox) quedan como decorativas.

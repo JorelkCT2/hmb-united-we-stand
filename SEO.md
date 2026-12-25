@@ -140,3 +140,14 @@ Las noticias usaban 76 imágenes alojadas en otras webs (gstatic, Amazon, Facebo
 - 2ª tanda de fichas ampliadas (18-dic, 15 fichas): Dimebag Darrell 46, Corey Taylor 63, Joey Jordison 687, James Hetfield 12, Bruce Dickinson 6, Chris Poland 640, Chester Bennington 66, Kirk Hammett 14, John Densmore 834, Axl Rose 39, Maynard James Keenan 106, Kerry King 23, Lemmy 1076, Max Cavalera 109, Shagrath 592. Copia previa `tmp/hmb_backups/seo/musicos-bios-20261218-225531.json`. Medir hacia el 15-20 de enero.
 - «Excluida por noindex» (30): son las esperadas (filtros de bares y vídeos, registro, contraseña olvidada). Sin acciones manuales ni problemas de seguridad.
 - 3ª tanda de fichas ampliadas (19-dic, 20 fichas): Randy Rhoads 42, Ronnie James Dio 5, Rob Halford 69, Danny Carey 108, Justin Chancellor 715, Eddie Van Halen 43, Tony Iommi 2, Geezer Butler 3, Kurt Cobain 50, Dave Grohl 51, Cliff Burton 16, Lars Ulrich 13, Dave Murray 8, Slash 38, Phil Anselmo 47, Vinnie Paul 49, Alice Cooper 1034 (enlaza a la noticia de Murcia), Jeff Hanneman 24, Ritchie Blackmore 73, Andi Deris 114. Copia previa `tmp/hmb_backups/seo/musicos-bios-20261218-230344.json`. Medir hacia el 20 de enero junto a la 2ª tanda.
+
+## Repaso del 25-dic-2026
+
+Search Console, 28 días: 2,04 mil clics (785 los 28 anteriores), 649 mil impresiones (107 mil), CTR 0,3 %, posición 9,3. Indexadas 5,59 mil; sin indexar 7,64 mil (4,21 mil son `noindex` puestos a propósito en filtros de vídeos). España 1.216 clics, México 200, Argentina 145, Chile 120. Noticias (612 clics) y agenda (419) rinden; fichas de músico 559 clics con 420 mil impresiones.
+
+Cambios:
+- Fichas de músicos vivos: 2,3 s → 0,45 s (`ConciertosHelper`: un solo conversor de acentos y resultados memorizados; traído de `claude/fichas-537b02`).
+- `rel="nofollow"` en enlaces a login de Google, `.ics`, tarjetas y filtros de vídeos.
+- Canónica de `/agenda?view=concert&id=N` → `/agenda/agenda-de-conciertos?view=concert&id=N` (las dos recibían impresiones por separado).
+
+Pendiente de medir (mediados de enero): rastreo de filtros, «indexada aunque bloqueada» (954) y duplicadas (255 / 317).

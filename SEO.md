@@ -151,3 +151,9 @@ Cambios:
 - Canónica de `/agenda?view=concert&id=N` → `/agenda/agenda-de-conciertos?view=concert&id=N` (las dos recibían impresiones por separado).
 
 Pendiente de medir (mediados de enero): rastreo de filtros, «indexada aunque bloqueada» (954) y duplicadas (255 / 317).
+
+## Página /festivales-2027 (25-dic-2026)
+
+- Artículo 469 (cat. 2) + menú 3811 (`ocultos`, ruta `festivales-2027`). El marcador `{hmbfestivales 2027}` lo sustituye `hmb_seo` por los festivales de la agenda (`event_type = festival`, sin terminar), en España y resto, con `ItemList` JSON-LD.
+- Enlace bajo el H1 de `/agenda/agenda-de-conciertos`; entra sola en el sitemap. Artículo y menú se insertaron por SQL (asset se crea al guardarlo desde el panel).
+- Medir: posición para «festivales rock 2027» / «festivales metal 2027» a finales de enero. Falta pedir la indexación en Search Console.

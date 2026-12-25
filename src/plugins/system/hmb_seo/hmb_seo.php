@@ -456,10 +456,93 @@ class PlgSystemHmb_seo extends CMSPlugin
             $body
         );
 
+        try {
+            $body = $this->festivales($app, $body);
+        } catch (\Throwable $e) {
+            $body = str_replace('{hmbfestivales 2027}', '', $body);
+        }
+
         $app->setBody($body);
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /**
+     * Página «Festivales 2027»: el marcador {hmbfestivales 2027} del artículo se sustituye por los festivales
+     * de la agenda que aún no han terminado; además se enlaza la página desde la agenda.
+     */
+    private function festivales($app, string $body): string
+    {
+        $path = rtrim(Uri::getInstance()->getPath(), '/');
+
+        if ($path === '/agenda/agenda-de-conciertos' && !$app->getInput()->getInt('id', 0)) {
+            $enlace = '<p class="hmb-fest27" style="margin:0 0 16px"><a href="/festivales-2027">Festivales de rock y metal 2027: fechas, carteles y entradas →</a></p>';
+            $body   = preg_replace_callback('#</h1>#i', static function ($m) use ($enlace) {
+                return $m[0] . $enlace;
+            }, $body, 1);
+        }
+
+        $marca = '{hmbfestivales 2027}';
+
+        if (strpos($body, $marca) === false) {
+            return $body;
+        }
+
+        $db = Factory::getContainer()->get('DatabaseDriver');
+        $db->setQuery("SELECT id, title, date_start, date_end, city, venue, country_code, country_name, headliners, lineup, ticket_url
+            FROM #__concerts WHERE state = 1 AND event_type = 'festival'
+            AND date_start >= '2027-01-01' AND date_start < '2028-01-01' AND COALESCE(date_end, date_start) >= CURDATE()
+            ORDER BY date_start, title");
+
+        $e     = static function ($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); };
+        $zonas = ['ES' => [], 'fuera' => []];
+        $lista = [];
+
+        foreach ($db->loadObjectList() ?: [] as $c) {
+            $url    = '/agenda/agenda-de-conciertos?view=concert&id=' . (int) $c->id;
+            $fechas = $this->fechaEs($c->date_start);
+
+            if ($c->date_end && $c->date_end !== '0000-00-00' && $c->date_end !== $c->date_start) {
+                $fechas = 'Del ' . $fechas . ' al ' . $this->fechaEs($c->date_end);
+            }
+
+            $lugar  = implode(', ', array_filter([trim((string) $c->venue), trim((string) $c->city), $c->country_code !== 'ES' ? trim((string) $c->country_name) : '']));
+            $cartel = array_values(array_filter(array_map('trim', preg_split('#[,;|\r\n]+#', strip_tags((string) ($c->headliners ?: $c->lineup))))));
+            $html   = '<li style="margin:0 0 18px"><h3 style="margin:0 0 4px"><a href="' . $e($url) . '">' . $e($c->title) . '</a></h3>'
+                . '<div><strong>' . $e($fechas) . '</strong> · ' . $e($lugar) . '</div>';
+
+            if ($cartel) {
+                $html .= '<div>' . $e(implode(', ', array_slice($cartel, 0, 10))) . (count($cartel) > 10 ? ' y más' : '') . '</div>';
+            }
+
+            if (preg_match('#^https?://#i', (string) $c->ticket_url)) {
+                $html .= '<div><a href="' . $e($c->ticket_url) . '" target="_blank" rel="nofollow noopener">Entradas</a></div>';
+            }
+
+            $zonas[$c->country_code === 'ES' ? 'ES' : 'fuera'][] = $html . '</li>';
+            $lista[] = ['@type' => 'ListItem', 'position' => count($lista) + 1, 'url' => self::SITE . $url, 'name' => $c->title];
+        }
+
+        $out = '';
+
+        foreach (['ES' => 'Festivales de rock y metal en España en 2027', 'fuera' => 'Grandes festivales de metal en Europa en 2027'] as $z => $titulo) {
+            if ($zonas[$z]) {
+                $out .= '<h2>' . $titulo . '</h2><ul style="list-style:none;padding:0">' . implode('', $zonas[$z]) . '</ul>';
+            }
+        }
+
+        if ($lista) {
+            $out .= '<script type="application/ld+json">' . json_encode(
+                ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Festivales de rock y metal 2027', 'itemListElement' => $lista],
+                JSON_HEX_TAG | JSON_UNESCAPED_UNICODE
+            ) . '</script>';
+        }
+
+        // El artículo envuelve el marcador en un párrafo: se quita para no meter listas dentro de <p>
+        return preg_replace_callback('#(<p[^>]*>\s*)?\{hmbfestivales 2027\}(\s*</p>)?#', static function () use ($out) {
+            return $out;
+        }, $body);
+    }
 
     /**
      * Portada del Metal Quiz (JavaScript, casi sin texto rastreable): texto introductorio y enlaces a las
